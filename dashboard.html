@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MentorSpace | Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body data-page="dashboard">
+    <header class="site-header">
+        <div class="container header-row">
+            <a class="logo" href="index.html">MentorSpace</a>
+
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="header-menu" id="headerMenu">
+                <nav class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="mentors.html">Mentors</a>
+                    <a class="active" href="dashboard.html">Dashboard</a>
+                </nav>
+
+                <div class="header-actions">
+                    <a class="secondary-button nav-button auth-link" data-auth-link="login" href="index.html?auth=login">Login</a>
+                    <a class="primary-button nav-button auth-link" data-auth-link="signup" href="index.html?auth=signup">Sign Up</a>
+                    <span class="user-chip hidden" id="headerUserName">Guest</span>
+                    <button class="secondary-button nav-button hidden" id="headerLogoutButton" type="button">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-section">
+            <div class="container dashboard-layout">
+                <div class="section-head">
+                    <span class="eyebrow">Dashboard</span>
+                    <h1>Your booked sessions</h1>
+                    <p>Review your sessions and complete payment using the simple steps below.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>Total Sessions</span>
+                        <strong id="totalSessions">0</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span>Pending Payments</span>
+                        <strong id="pendingPayments">0</strong>
+                    </div>
+                </div>
+
+                <div class="dashboard-columns">
+                    <section class="panel-card">
+                        <div class="section-title-row">
+                            <h2>Booked Sessions</h2>
+                        </div>
+                        <div class="sessions-list" id="sessionsList"></div>
+                    </section>
+
+                    <section class="panel-card">
+                        <div class="section-title-row">
+                            <h2>Payment</h2>
+                        </div>
+                        <div class="payment-steps">
+                            <span id="stepOne" class="step-tag active">1. Session</span>
+                            <span id="stepTwo" class="step-tag">2. Method</span>
+                            <span id="stepThree" class="step-tag">3. Confirm</span>
+                        </div>
+                        <div class="message-box" id="paymentMessage">Choose a booked session to begin payment.</div>
+                        <div id="paymentContent"></div>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

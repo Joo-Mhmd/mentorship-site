@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MentorSpace | Mentors</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body data-page="mentors">
+    <header class="site-header">
+        <div class="container header-row">
+            <a class="logo" href="index.html">MentorSpace</a>
+
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="header-menu" id="headerMenu">
+                <nav class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a class="active" href="mentors.html">Mentors</a>
+                    <a href="dashboard.html">Dashboard</a>
+                </nav>
+
+                <div class="header-actions">
+                    <a class="secondary-button nav-button auth-link" data-auth-link="login" href="index.html?auth=login">Login</a>
+                    <a class="primary-button nav-button auth-link" data-auth-link="signup" href="index.html?auth=signup">Sign Up</a>
+                    <span class="user-chip hidden" id="headerUserName">Guest</span>
+                    <button class="secondary-button nav-button hidden" id="headerLogoutButton" type="button">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-section">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Mentors</span>
+                    <h1>Browse mentors</h1>
+                    <p>Choose a mentor based on the skills you want to improve.</p>
+                </div>
+                <div class="mentor-grid" id="mentorsGrid"></div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

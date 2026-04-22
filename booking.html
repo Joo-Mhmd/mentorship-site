@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MentorSpace | Booking</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body data-page="booking">
+    <header class="site-header">
+        <div class="container header-row">
+            <a class="logo" href="index.html">MentorSpace</a>
+
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="header-menu" id="headerMenu">
+                <nav class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="mentors.html">Mentors</a>
+                    <a href="dashboard.html">Dashboard</a>
+                </nav>
+
+                <div class="header-actions">
+                    <a class="secondary-button nav-button auth-link" data-auth-link="login" href="index.html?auth=login">Login</a>
+                    <a class="primary-button nav-button auth-link" data-auth-link="signup" href="index.html?auth=signup">Sign Up</a>
+                    <span class="user-chip hidden" id="headerUserName">Guest</span>
+                    <button class="secondary-button nav-button hidden" id="headerLogoutButton" type="button">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-section">
+            <div class="container booking-layout">
+                <div class="panel-card">
+                    <span class="eyebrow">Booking</span>
+                    <h1>Book your session</h1>
+                    <form class="booking-form" id="bookingForm">
+                        <div class="field-group">
+                            <label for="bookingDate">Select date</label>
+                            <input id="bookingDate" name="bookingDate" type="date">
+                        </div>
+                        <div class="field-group">
+                            <label>Select time</label>
+                            <div class="time-grid" id="timeOptions"></div>
+                        </div>
+                        <div class="field-group">
+                            <label for="bookingNote">Session note</label>
+                            <textarea id="bookingNote" name="bookingNote" placeholder="What would you like to focus on?"></textarea>
+                        </div>
+                        <button class="primary-button button-full" type="submit">Confirm Booking</button>
+                    </form>
+                    <div class="message-box" id="bookingMessage">Choose a date and time to save your session.</div>
+                </div>
+
+                <aside class="panel-card mentor-summary">
+                    <img id="bookingMentorImage" src="" alt="">
+                    <div>
+                        <span class="eyebrow">Selected Mentor</span>
+                        <h2 id="bookingMentorName"></h2>
+                        <p class="role-text" id="bookingMentorRole"></p>
+                    </div>
+                    <p class="body-text" id="bookingMentorAbout"></p>
+                    <div>
+                        <h3>Skills</h3>
+                        <div class="tag-list" id="bookingMentorSkills"></div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

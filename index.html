@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MentorSpace</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body data-page="home">
+    <header class="site-header">
+        <div class="container header-row">
+            <a class="logo" href="index.html">MentorSpace</a>
+
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="header-menu" id="headerMenu">
+                <nav class="nav-links">
+                    <a class="active" href="index.html">Home</a>
+                    <a href="mentors.html">Mentors</a>
+                    <a href="dashboard.html">Dashboard</a>
+                </nav>
+
+                <div class="header-actions">
+                    <a class="secondary-button nav-button auth-link" data-auth-link="login" href="index.html?auth=login">Login</a>
+                    <a class="primary-button nav-button auth-link" data-auth-link="signup" href="index.html?auth=signup">Sign Up</a>
+                    <span class="user-chip hidden" id="headerUserName">Guest</span>
+                    <button class="secondary-button nav-button hidden" id="headerLogoutButton" type="button">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="home-main">
+        <section class="hero">
+            <div class="container hero-layout">
+                <div class="hero-copy">
+                    <span class="eyebrow">Mentorship Platform</span>
+                    <h1>Find the Right Mentor for Your Journey</h1>
+                    <p class="hero-subtitle">Connect with experienced mentors, book focused sessions, and keep everything organized in one simple platform.</p>
+
+                    <div class="hero-actions">
+                        <a class="primary-button" href="mentors.html">Browse Mentors</a>
+                        <a class="secondary-button" data-auth-link="login" href="index.html?auth=login">Login</a>
+                    </div>
+
+                    <p class="hero-status" id="heroStatus">Create an account to save your bookings and manage them from your dashboard.</p>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-surface">
+                        <div class="hero-stat">
+                            <span>Mentors Available</span>
+                            <strong>24+</strong>
+                        </div>
+
+                        <div class="hero-preview-card">
+                            <div class="preview-head">
+                                <img src="images/mentor-lina.svg" alt="Lina Farouk">
+                                <div>
+                                    <strong>Lina Farouk</strong>
+                                    <p>Frontend Mentor</p>
+                                </div>
+                            </div>
+
+                            <div class="tag-list">
+                                <span class="tag">HTML</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">JavaScript</span>
+                            </div>
+                        </div>
+
+                        <div class="hero-note-card">
+                            <strong>Simple booking flow</strong>
+                            <p>Choose a mentor, pick a time, and confirm your session in a clean, beginner-friendly experience.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="home-section">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Featured Mentors</span>
+                    <h2>Meet a few mentors students love learning from</h2>
+                    <p>Browse hand-picked mentors across frontend, design, career growth, and JavaScript fundamentals.</p>
+                </div>
+
+                <div class="mentor-grid" id="featuredMentorsGrid"></div>
+            </div>
+        </section>
+
+        <section class="home-section">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">How It Works</span>
+                    <h2>Start in three simple steps</h2>
+                    <p>Everything is designed to feel clear, lightweight, and easy to use.</p>
+                </div>
+
+                <div class="work-grid">
+                    <article class="feature-card">
+                        <span class="feature-number">01</span>
+                        <h3>Browse mentors</h3>
+                        <p>Explore mentors by skill and choose the one that fits your current goal.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <span class="feature-number">02</span>
+                        <h3>Book a session</h3>
+                        <p>Select a date and time, then confirm your booking in just a few clicks.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <span class="feature-number">03</span>
+                        <h3>Manage everything</h3>
+                        <p>See your booked sessions and complete payment from a clean dashboard.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="home-section">
+            <div class="container">
+                <div class="cta-panel">
+                    <div>
+                        <span class="eyebrow">Ready to Start</span>
+                        <h2>Take the next step with the right mentor.</h2>
+                    </div>
+                    <a class="primary-button" href="mentors.html">Browse Mentors</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="authModal">
+        <div class="modal-card">
+            <button class="modal-close" id="closeAuthModal" type="button" aria-label="Close">×</button>
+
+            <div class="modal-tabs">
+                <button class="modal-tab active" data-auth-tab="login" type="button">Login</button>
+                <button class="modal-tab" data-auth-tab="signup" type="button">Sign Up</button>
+            </div>
+
+            <div class="auth-panel" id="loginPanel">
+                <span class="eyebrow">Login</span>
+                <h2>Welcome back</h2>
+                <form class="auth-form" id="loginForm">
+                    <div class="field-group">
+                        <label for="loginEmail">Email</label>
+                        <div class="input-shell">
+                            <span class="input-icon">✉</span>
+                            <input id="loginEmail" name="loginEmail" type="email" placeholder="Enter your email">
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="input-shell">
+                            <span class="input-icon">•</span>
+                            <input id="loginPassword" name="loginPassword" type="password" placeholder="Enter your password">
+                        </div>
+                    </div>
+
+                    <button class="primary-button button-full" type="submit">Login</button>
+                </form>
+                <div class="message-box" id="loginMessage">Use the same details you saved when you signed up.</div>
+            </div>
+
+            <div class="auth-panel hidden" id="signupPanel">
+                <span class="eyebrow">Sign Up</span>
+                <h2>Create your account</h2>
+                <form class="auth-form" id="signupForm">
+                    <div class="field-group">
+                        <label for="signupName">Full name</label>
+                        <div class="input-shell">
+                            <span class="input-icon">◉</span>
+                            <input id="signupName" name="signupName" type="text" placeholder="Enter your full name">
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="signupEmail">Email</label>
+                        <div class="input-shell">
+                            <span class="input-icon">✉</span>
+                            <input id="signupEmail" name="signupEmail" type="email" placeholder="Enter your email">
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="signupPassword">Password</label>
+                        <div class="input-shell">
+                            <span class="input-icon">•</span>
+                            <input id="signupPassword" name="signupPassword" type="password" placeholder="Create a password">
+                        </div>
+                    </div>
+
+                    <button class="primary-button button-full" type="submit">Sign Up</button>
+                </form>
+                <div class="message-box" id="signupMessage">Your account will be saved in this browser.</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
